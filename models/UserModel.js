@@ -1,0 +1,37 @@
+
+const mongoose = require('mongoose');
+
+const userSheama = new mongoose.Schema({
+    email: {
+        type: String,
+        required: [true, "Email is Required."],
+        unique: true
+    },
+    password: {
+        type: String,
+        required: [true, "Password is Required."]
+    },
+    firstName: {
+        type: String,
+        required: false
+    },
+    lastName: {
+        type: String,
+        required: false
+    },
+    image: {
+        type: String,
+        required: false
+    },
+    color: {
+        type: Number,
+        required: false
+    },
+    profileSetup: {
+        type: Boolean,
+        default: false
+    }
+});
+
+
+module.exports = mongoose.model("User", userSheama);
